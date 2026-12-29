@@ -1,4 +1,4 @@
-# Munin scripts for Chamilo 1.11.x #
+# Munin scripts for Chamilo 1.9 to 3.x #
 
 This repository contains a few interesting scripts for Chamilo administrators
 who use [Munin](https://github.com/munin-monitoring/munin "Munin on Github") 
@@ -32,7 +32,7 @@ To run the following scripts, you will need:
 * a working munin-node installation
 * the PHP CLI (Command Line Interface) interpreter installed (check that just by launching "php -m" from the command line - if it gives you a list of modules, you're good to go)
 * support for PHP's PDO extension
-* Chamilo 1.9.x, 1.10.x or 1.11.x folders (should work with version 2.0 as well, but not guaranteed) located in /var/www/[something]/www/. If this isn't the structure of your directories, you'll have to change the first variables in all &#95;munin.php files) 
+* Chamilo 1.9.x, 1.10.x, 1.11.x, 2.x or 3.x folders, using a MySQL or MariaDB database, located in /var/www/[something]/www/. If this isn't the structure of your directories, you'll have to change the first variables in all &#95;munin.php files) 
 * to be logged in as administrator (root) or issue all commands with the "sudo" prefix. This is because most of the commands below are actually administration commands, so most of them require administrator privileges
 
 If your configuration does not put the Chamilo folders in
@@ -40,12 +40,21 @@ If your configuration does not put the Chamilo folders in
  "&#95;munin.php" scripts below to make sure the $bd and $sub variables 
  (around line 50) are configured correctly.
 
+For Chamilo 2.x and 3.x, the scripts read the database settings from the .env
+file at the root of Chamilo (and .env.local, if any), so the user who runs them
+("munin" in the cron example below) must be able to read it. If they cannot,
+they report "Cannot read [...]/.env". The name of the portal on the charts comes
+from its main URL in the database, or from its directory name if that URL is still
+http://localhost/.
+
 ## Store this folder somewhere ##
 
 You can store this folder on your server, pretty much anywhere you like as long
 as this doesn't prevent Munin from reaching them.
 We find that storing them in your home directory or in /usr/local/share is
 usually a good place.
+Keep chamilo_portals.lib.php in the same folder as the "&#95;munin.php" scripts:
+they all need it.
 Let's say, for the sake of this example, that you store them in the 
 /usr/local/share folder, under /usr/local/share/chamilo-munin/.
 

@@ -1,3 +1,16 @@
+Chamilo Munin 3.0 (unreleased)
+============================
+* Add support for Chamilo 2.x and 3.x, which are configured in a .env file
+* Move the search for portals and the database connection to chamilo_portals.lib.php
+* Compare dates in a way that lets MySQL use indexes
+* Use the database port of configuration.php, if any
+* Fix one portal with a failing query stopping the whole script on PHP 8
+
+Backwards incompatible changes
+------------------------------
+* The *_munin.php scripts now need chamilo_portals.lib.php in the same directory
+* If you made copies of get_connected_users_5_munin.php for other numbers of minutes, make them again to get Chamilo 2.x and 3.x support
+
 Chamilo Munin 2.4 (20190920)
 ============================
 * Add check for subdirectories exclusions from tracking

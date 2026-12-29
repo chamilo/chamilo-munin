@@ -7,7 +7,7 @@ chamilo_sessions - Munin plugin to monitor the number of sessions created on Cha
 
 =head1 APPLICABLE SYSTEMS
 
-Chamilo 1.* web applications.
+Chamilo 1.*, 2.* and 3.* web applications.
 
 =head1 CONFIGURATION
 

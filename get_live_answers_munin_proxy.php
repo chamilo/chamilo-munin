@@ -7,7 +7,7 @@ chamilo_live_answers - Munin plugin to monitor the number of answers saved to DB
 
 =head1 APPLICABLE SYSTEMS
 
-Chamilo 1.* web applications.
+Chamilo 1.*, 2.* and 3.* web applications.
 
 =head1 CONFIGURATION
 
