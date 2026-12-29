@@ -188,7 +188,8 @@ chart of document downloads, but not out of the others:
     test.domain.com live_document_downloads
 
 The scripts do not connect to the database of a portal for the charts it is
-excluded from.
+excluded from. Its name appears after "Not included" in the description of these
+charts, and their total does not count it.
 
 ## Notes ##
 

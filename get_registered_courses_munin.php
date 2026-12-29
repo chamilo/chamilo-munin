@@ -63,7 +63,7 @@ if (!empty($argv[1]) && $argv[1] == 'config') {
     //$output .= "graph_args --lower-limit 0\n";
     $output .= "graph_args --lower-limit 0 --base 1000 --logarithmic'\n";
     $output .= "graph_category chamilo\n";
-    $output .= "graph_info This graph shows the number of courses created on Chamilo portals over time.\n";
+    $output .= "graph_info This graph shows the number of courses created on Chamilo portals over time.".get_exclusions_info()."\n";
     $output .= "graph_vlabel Registered courses\n";
     $output .= "graph_scale off\n";
     foreach ($connections as $portal => $num) {

@@ -68,7 +68,7 @@ if (!empty($argv[1]) && $argv[1] == 'config') {
     $output .= "graph_title Chamilo live exam users v2\n";
     $output .= "graph_args --lower-limit 0\n";
     $output .= "graph_category chamilo\n";
-    $output .= "graph_info This graph shows the number of users taking a live exam on Chamilo portals over time.\n";
+    $output .= "graph_info This graph shows the number of users taking a live exam on Chamilo portals over time.".get_exclusions_info()."\n";
     $output .= "graph_vlabel Users in last $last_connect_minutes min\n";
     $output .= "graph_scale off\n";
     $total = 0;

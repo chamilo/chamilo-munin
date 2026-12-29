@@ -94,10 +94,14 @@ function count_in_portal($portal, $query, $minutes = null)
 }
 
 /**
- * @return array The subdirectories to skip, according to exclusions.conf: those
- *               alone on their line, and those followed by the name of this chart
+ * Get the subdirectories to skip, according to exclusions.conf: those alone on
+ * their line, and those followed by the name of this chart.
+ *
+ * @param bool $chart_only Only get those followed by the name of this chart
+ *
+ * @return array
  */
-function get_exclusions()
+function get_exclusions($chart_only = false)
 {
     $file = __DIR__.'/exclusions.conf';
     if (!is_file($file) || !is_readable($file)) {
@@ -110,12 +114,32 @@ function get_exclusions()
     foreach (file($file) as $line) {
         $charts = preg_split('/\s+/', trim($line));
         $dir = array_shift($charts);
-        if (empty($charts) || in_array($chart, $charts)) {
+        //skip comments, which may contain an example
+        if (substr($dir, 0, 1) == '#') {
+            continue;
+        }
+        if (in_array($chart, $charts) || (empty($charts) && !$chart_only)) {
             $exclusions[] = $dir;
         }
     }
 
     return $exclusions;
+}
+
+/**
+ * Get a sentence for graph_info about the portals that are excluded from this
+ * chart only, as nothing else on the chart shows that they are missing.
+ *
+ * @return string Empty if there are none
+ */
+function get_exclusions_info()
+{
+    $exclusions = get_exclusions(true);
+    if (empty($exclusions)) {
+        return '';
+    }
+
+    return ' Not included: '.implode(', ', $exclusions).'.';
 }
 
 /**

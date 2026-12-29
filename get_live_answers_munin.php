@@ -63,7 +63,7 @@ if (!empty($argv[1]) && $argv[1] == 'config') {
     $output .= "graph_title Chamilo saved answers v2\n";
     $output .= "graph_args --lower-limit 0\n";
     $output .= "graph_category chamilo\n";
-    $output .= "graph_info This graph shows the number of answers saved to database on Chamilo portals over time.\n";
+    $output .= "graph_info This graph shows the number of answers saved to database on Chamilo portals over time.".get_exclusions_info()."\n";
     $output .= "graph_vlabel Answers in last $last_connect_minutes min\n";
     $output .= "graph_scale off\n";
     $total = 0;
