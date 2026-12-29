@@ -47,16 +47,11 @@ AGPLv3
 =cut
 CUT;
 
+require_once __DIR__.'/chamilo_portals.lib.php';
 if (!empty($argv[1]) && $argv[1] == 'config') {
     // Global Munin attr., see http://munin-monitoring.org/wiki/protocol-config
-    if (!is_file('/tmp/get_registered_users_config')) {
-        @exec(__DIR__.'/get_registered_users_munin.php config');
-    }
-    readfile('/tmp/get_registered_users_config');
+    print_output('get_registered_users_config');
     exit;
 }
-if (!is_file('/tmp/get_registered_users')) {
-    @exec(__DIR__.'/get_registered_users_munin.php');
-}
-readfile('/tmp/get_registered_users');
+print_output('get_registered_users');
 

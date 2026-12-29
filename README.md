@@ -67,8 +67,11 @@ them out with the munin plugin is usually the best strategy. This is why we
 created the "&#95;proxy.php" scripts.
 
 The scripts that end with "&#95;munin.php" are the scripts that do the real 
-work, and store the results in /tmp/, while the "&#95;munin&#95;proxy.php" 
-scripts just fetch the files written to /tmp/ and give them to the Munin server.
+work, and store the results in /var/lib/munin-node/plugin-state/munin/, while
+the "&#95;munin&#95;proxy.php" scripts just fetch the files written there and give
+them to the Munin server. This directory comes with munin-node, and only the
+"munin" user can write to it. The results are not in /tmp/ because systemd often
+gives munin-node a private /tmp/, where it cannot see the files written by cron.
 This results, for us, in much better (more reliable) charting of graphs. Feel
 free to update the scripts if that doesn't suit you. They're usually quite easy
 to setup, so that shouldn't be a problem.
@@ -93,30 +96,30 @@ valuable data to Munin, and we want to do that a little bit before the rounded
 
 Each time, we also call the "config" part of the plugin. Although this is not 
 something that changes very often, it just writes an "almost-static" 1-10KB file
-to /tmp/, and it shouldn't take too long to process. Feel free to change the
+to this directory, and it shouldn't take too long to process. Feel free to change the
 periodicity of these files to 1 day, if you like. This being said, Munin needs
-this file to be there, so make sure you don't clean your /tmp/ directory and
+this file to be there, so make sure you don't clean this directory and
 then regenerate those files only the next day or so, as your charts would be 
 empty during that time.
 
 While you are configuring the rest, below, these scripts are likely to already 
 be run once, but if you want to make sure they can, just execute the scripts
-in PHP from the command line:
+in PHP from the command line, as the "munin" user:
 
     $ cd /usr/local/share/chamilo-munin/
-    $ php get_registered_users_munin.php config
-    $ php get_registered_users_munin.php
+    $ sudo -u munin php get_registered_users_munin.php config
+    $ sudo -u munin php get_registered_users_munin.php
 
-This should create the corresponding files in your /tmp/ folder, so issuing the
+This should create the corresponding files in this directory, so issuing the
 following:
 
-    $ cat /tmp/get_registered_users_config
-    $ cat /tmp/get_registered_users
+    $ cat /var/lib/munin-node/plugin-state/munin/get_registered_users_config
+    $ cat /var/lib/munin-node/plugin-state/munin/get_registered_users
 
 ...should give you some data already (greater than 0 if your Chamilo portals
 are already running).
 
-Also, make sure the "munin" user can actually execute those scripts. If you don't see any result coming into /tmp, change the "munin" user in the cron file to root.
+Also, make sure the "munin" user can actually execute those scripts. If you don't see any result coming into this directory, change the "munin" user in the cron file to root.
 
 ## Symlinks ##
 
