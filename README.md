@@ -185,6 +185,12 @@ want to exclude on its own line.
 The Virtual Chamilo plugin is not supported by this module. As such, if a portal using Virtual Chamilo is detected
 (by scanning ) for the corresponding lines in configuration.php, it will simply be ignored.
 
+## AI-assisted contributions ##
+
+As in Chamilo LMS, contributions assisted by AI are welcome. AGENTS.md has instructions for coding agents.
+However, commit messages, pull requests, issues and comments must not promote or refer to a specific AI model or
+company: the person who submits them is responsible for them.
+
 ## Contact info ##
 
 If you have any question, please use the "Issues" section.
