@@ -102,8 +102,8 @@ support Chamilo 1.9 to 3.x, on MySQL or MariaDB.
 Each chart has two scripts:
 
 - `get_*_munin.php`, run by cron, first with the `config` argument (titles and labels), then without (values). It
-  queries every portal and writes the results to `get_*_config` and `get_*` in `OUTPUT_DIR`
-  (`chamilo_portals.lib.php`).
+  connects to every portal, runs its query only for the values, and writes the results to `get_*_config` and `get_*`
+  in `OUTPUT_DIR` (`chamilo_portals.lib.php`).
 - `get_*_munin_proxy.php`, linked in `/etc/munin/plugins/` and run by Munin. It only prints these files, so that slow
   queries never delay Munin.
 
