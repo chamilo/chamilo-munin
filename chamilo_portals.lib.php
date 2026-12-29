@@ -100,6 +100,20 @@ function count_in_portal($portal, $query, $minutes = null)
 }
 
 /**
+ * Get how many of the last rows to read in tables without an index on their
+ * dates, instead of reading them whole. It must be more than a portal adds in 5
+ * minutes. Can be set with the environment variable chamilo_last_rows.
+ *
+ * @return int
+ */
+function get_last_rows()
+{
+    $rows = (int) getenv('chamilo_last_rows');
+
+    return $rows > 0 ? $rows : 10000;
+}
+
+/**
  * Get the subdirectories to skip, according to exclusions.conf: those alone on
  * their line, and those followed by the name of this chart.
  *
