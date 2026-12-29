@@ -78,7 +78,7 @@ if (!empty($argv[1]) && $argv[1] == 'config') {
         $output .= "portal$portal.critical $critical\n";
         $output .= "portal$portal.draw LINE2\n";
     }
-    file_put_contents('/tmp/get_registered_users_config', $output);
+    save_output('get_registered_users_config', $output);
     exit;
 }
 if (is_array($connections) && count($connections) > 0) {
@@ -86,4 +86,4 @@ if (is_array($connections) && count($connections) > 0) {
         $output .= "portal$portal.value $num\n";
     }
 }
-file_put_contents('/tmp/get_registered_users', $output);
+save_output('get_registered_users', $output);

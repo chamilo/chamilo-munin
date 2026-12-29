@@ -7,11 +7,14 @@ Chamilo Munin 3.0 (unreleased)
 * Add a way to exclude a portal from some charts only, in exclusions.conf
 * Use the database port of configuration.php, if any
 * Fix one portal with a failing query stopping the whole script on PHP 8
+* Fix charts showing the same values until munin-node restarts, when systemd gives it a private /tmp
 
 Backwards incompatible changes
 ------------------------------
-* The *_munin.php scripts now need chamilo_portals.lib.php in the same directory
-* If you made copies of get_connected_users_5_munin.php for other numbers of minutes, make them again to get Chamilo 2.x and 3.x support
+* The *_munin.php and *_munin_proxy.php scripts now need chamilo_portals.lib.php in the same directory
+* The results are now in /var/lib/munin-node/plugin-state/munin/ instead of /tmp/: run the cron jobs as the munin user (or root). You can delete the old /tmp/get_* files
+* The *_munin_proxy.php scripts no longer run the *_munin.php ones when their results are missing: the cron jobs are required
+* If you made copies of get_connected_users_5_munin.php and get_connected_users_5_munin_proxy.php for other numbers of minutes, make them again to get Chamilo 2.x and 3.x support and the new location of the results
 
 Chamilo Munin 2.4 (20190920)
 ============================

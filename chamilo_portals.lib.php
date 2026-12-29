@@ -4,8 +4,14 @@
  * server, whatever their version, and count things in their databases.
  *
  * This file is not a Munin plugin, but it must be in the same directory as the
- * *_munin.php scripts.
+ * *_munin.php and *_munin_proxy.php scripts.
  */
+
+// Where the *_munin.php scripts leave their results for the *_munin_proxy.php
+// ones. Not /tmp: systemd often gives munin-node a private one, where it does not
+// see the files written by cron. munin-node creates this directory, for plugins
+// running as the munin user.
+const OUTPUT_DIR = '/var/lib/munin-node/plugin-state/munin';
 
 /**
  * Find the Chamilo portals in $bd/[something]$sub and connect to their databases.
@@ -303,4 +309,29 @@ function get_portal_name($url, $dir)
     }
 
     return str_replace('.', '_', $name);
+}
+
+/**
+ * Save the results of a *_munin.php script.
+ *
+ * @param string $name   Name of the file
+ * @param string $output
+ */
+function save_output($name, $output)
+{
+    if (@file_put_contents(OUTPUT_DIR.'/'.$name, $output) === false) {
+        error_log('Cannot write '.OUTPUT_DIR.'/'.$name);
+    }
+}
+
+/**
+ * Print the results saved by a *_munin.php script.
+ *
+ * @param string $name Name of the file
+ */
+function print_output($name)
+{
+    if (@readfile(OUTPUT_DIR.'/'.$name) === false) {
+        error_log('Cannot read '.OUTPUT_DIR.'/'.$name.': check the cron job of the *_munin.php scripts');
+    }
 }

@@ -81,7 +81,7 @@ if (!empty($argv[1]) && $argv[1] == 'config') {
         $output .= "portal$portal.critical 5000\n";
         $output .= "portal$portal.draw LINE2\n";
     }
-    file_put_contents('/tmp/get_live_document_downloads_config', $output);
+    save_output('get_live_document_downloads_config', $output);
     exit;
 }
 if (is_array($connections) && count($connections) > 0) {
@@ -94,4 +94,4 @@ if (is_array($connections) && count($connections) > 0) {
         $output .= "portal$portal.value $num\n";
     }
 }
-file_put_contents('/tmp/get_live_document_downloads', $output);
+save_output('get_live_document_downloads', $output);

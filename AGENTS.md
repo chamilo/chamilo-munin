@@ -75,7 +75,7 @@ Review **every** new and modified file, and review again after any later change.
 public issue, PR or commit message: contact the maintainers privately (see "Contact info" in `README.md`).
 
 - **Secrets.** The scripts read the database credentials of every portal on the server. Never write them to the
-  output, the logs or the files in `/tmp`, which other users can read.
+  output, the logs or the result files, which other users can read.
 - **Code execution.** Parse `.env` files, never execute or `include` them. Only Chamilo 1.x's `configuration.php` is
   included, because it is PHP.
 - **SQL injection.** Bind values, or cast them to integers. Table and column names must be constants of the script.
@@ -102,7 +102,8 @@ support Chamilo 1.9 to 3.x, on MySQL or MariaDB.
 Each chart has two scripts:
 
 - `get_*_munin.php`, run by cron, first with the `config` argument (titles and labels), then without (values). It
-  queries every portal and writes the result to `/tmp/get_*_config` and `/tmp/get_*`.
+  queries every portal and writes the results to `get_*_config` and `get_*` in `OUTPUT_DIR`
+  (`chamilo_portals.lib.php`).
 - `get_*_munin_proxy.php`, linked in `/etc/munin/plugins/` and run by Munin. It only prints these files, so that slow
   queries never delay Munin.
 
@@ -142,7 +143,7 @@ for f in *.php; do php -l "$f"; done
 ```
 
 Then run the changed scripts against real or mock portals, both with and without `config`, and read the files in
-`/tmp`. To get a Chamilo 3 portal, use [docker-chamilo](https://github.com/chamilo/docker-chamilo). For a change that
+`OUTPUT_DIR`. To get a Chamilo 3 portal, use [docker-chamilo](https://github.com/chamilo/docker-chamilo). For a change that
 should not alter the values, compare them with those of the old scripts. State which Chamilo versions you tested, and
 which you did not.
 
