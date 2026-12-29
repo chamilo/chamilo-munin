@@ -7,7 +7,7 @@ chamilo_registered_courses - Munin plugin to monitor the number of courses creat
 
 =head1 APPLICABLE SYSTEMS
 
-Chamilo 1.* web applications.
+Chamilo 1.*, 2.* and 3.* web applications.
 
 =head1 CONFIGURATION
 
@@ -48,9 +48,14 @@ AGPLv3
 CUT;
 
 ini_set('error_reporting', 'E_ALL & ~E_WARNING & ~E_NOTICE');
+require_once __DIR__.'/chamilo_portals.lib.php';
 $bd = '/var/www';
 $sub = '/www';
-$connections = get_courses($bd, $sub);
+$query = "SELECT count(*) FROM course";
+$connections = [];
+foreach (get_portals($bd, $sub) as $portal) {
+    $connections[$portal['name']] = count_in_portal($portal, $query);
+}
 $output = '';
 if (!empty($argv[1]) && $argv[1] == 'config') {
     // Global Munin attr., see http://munin-monitoring.org/wiki/protocol-config
@@ -82,74 +87,3 @@ if (is_array($connections) && count($connections) > 0) {
     }
 }
 file_put_contents('/tmp/get_registered_courses', $output);
-
-function get_courses($bd, $sub)
-{
-    $match_count = 0;
-    $connections = array();
-    $exclusions = array();
-    $exclusionsFile = __DIR__.'/exclusions.conf';
-    if (is_file($exclusionsFile) && is_readable($exclusionsFile)) {
-        $exclusions = file($exclusionsFile, FILE_SKIP_EMPTY_LINES);
-        foreach ($exclusions as $i => $exclusion) {
-            $exclusions[$i] = trim($exclusion);
-        }
-    }
-    $list = scandir($bd);
-    foreach ($list as $dir) {
-        //skip system directories
-        if (substr($dir, 0, 1) == '.' or $dir == 'lost+found') {
-            continue;
-        }
-        //skip directories that are in the exclusions file
-        if (in_array(trim($dir), $exclusions)) {
-            continue;
-        }
-        //check the existence of configuration.php
-        $config_file = '';
-        if (is_file($bd.'/'.$dir.$sub.'/app/config/configuration.php')) {
-            // Chamilo 1.10+
-            $config_file = $bd.'/'.$dir.$sub.'/app/config/configuration.php';
-        } elseif (is_file($bd.'/'.$dir.$sub.'/main/inc/conf/configuration.php')) {
-            // Chamilo 1.9
-            $config_file = $bd.'/'.$dir.$sub.'/main/inc/conf/configuration.php';
-        }
-        if (!empty($config_file) && is_file($config_file) && is_readable($config_file)) {
-            $_configuration = [];
-            // Virtual Chamilo plugin not supported yet, skip such portals
-            $configRaw = file_get_contents($config_file);
-            if (preg_match('/Virtual::/', $configRaw)) {
-                continue;
-            }
-            $inc = include_once($config_file);
-            if (!empty($_configuration['db_user']) && !empty($_configuration['main_database'])) {
-                $dsn = 'mysql:dbname='.$_configuration['main_database'].';host='.$_configuration['db_host'];
-                try {
-                    $dbh = new PDO($dsn, $_configuration['db_user'], $_configuration['db_password']);
-                } catch (PDOException $e) {
-                    error_log('Failed to connect to database '.$_configuration['main_database'].': '.$e->getMessage().' in '.$bd.'/'.$dir.$sub);
-                    continue;
-                }
-                if ($inc !== false && $dbh !== false) {
-                    $user_table = 'course';
-                    $query = "SELECT count(code) ".
-                        " FROM ".$user_table;
-                    $res = $dbh->query($query);
-                    if ($res === false) {
-                        $num = 0;
-                    } else {
-                        $row = $res->fetch();
-                        $num = $row[0];
-                    }
-                    $cut_point = 7;
-                    if (substr($_configuration['root_web'], 0, 5) == 'https') {
-                        $cut_point = 8;
-                    }
-                    $connections[str_replace('.', '_', substr($_configuration['root_web'], $cut_point, -1))] = $num;
-                    $match_count += $num;
-                }
-            }
-        }
-    }
-    return $connections;
-}
