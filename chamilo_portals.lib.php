@@ -94,7 +94,8 @@ function count_in_portal($portal, $query, $minutes = null)
 }
 
 /**
- * @return array The subdirectories listed in exclusions.conf
+ * @return array The subdirectories to skip, according to exclusions.conf: those
+ *               alone on their line, and those followed by the name of this chart
  */
 function get_exclusions()
 {
@@ -103,7 +104,18 @@ function get_exclusions()
         return [];
     }
 
-    return array_map('trim', file($file, FILE_SKIP_EMPTY_LINES));
+    // e.g. live_document_downloads for get_live_document_downloads_munin.php
+    $chart = preg_replace('/^get_(.+)_munin\.php$/', '$1', basename($_SERVER['SCRIPT_FILENAME']));
+    $exclusions = [];
+    foreach (file($file) as $line) {
+        $charts = preg_split('/\s+/', trim($line));
+        $dir = array_shift($charts);
+        if (empty($charts) || in_array($chart, $charts)) {
+            $exclusions[] = $dir;
+        }
+    }
+
+    return $exclusions;
 }
 
 /**

@@ -180,6 +180,16 @@ those directories from tracking, use the exclusions.conf file
 (exclusions.dist.conf provided as a template) and define each subdirectory you
 want to exclude on its own line.
 
+To exclude a directory from some charts only, add the names of these charts after
+it, separated by spaces. The name of a chart is the name of its script without
+"get&#95;" and "&#95;munin.php". For example, this keeps a big portal out of the
+chart of document downloads, but not out of the others:
+
+    test.domain.com live_document_downloads
+
+The scripts do not connect to the database of a portal for the charts it is
+excluded from.
+
 ## Notes ##
 
 The Virtual Chamilo plugin is not supported by this module. As such, if a portal using Virtual Chamilo is detected
@@ -192,8 +202,9 @@ Only MySQL and MariaDB databases are supported: portals using PostgreSQL or SQLi
 
 Chamilo's track_e_downloads table has no index on its dates, so the chart of
 document downloads reads the whole table at each run: about 0.25 seconds for 1.8
-million downloads in our tests. If yours is much bigger, you can add the index
-to the database of the portal, once, as a user who may change its tables:
+million downloads in our tests, but 45 seconds for 22 million on a busy portal.
+If yours is that big, you can add the index to the database of the portal, once,
+as a user who may change its tables:
 
 ```sql
 CREATE INDEX idx_ted_down_date ON track_e_downloads (down_date);
@@ -201,6 +212,9 @@ CREATE INDEX idx_ted_down_date ON track_e_downloads (down_date);
 
 With it, the same query takes less than a millisecond. The scripts work the same
 without it, and never create it themselves.
+
+If you cannot or do not want to add the index, you can exclude the portal from
+this chart only: see "Exclusions" above.
 
 ## AI-assisted contributions ##
 

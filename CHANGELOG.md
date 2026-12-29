@@ -4,6 +4,7 @@ Chamilo Munin 3.0 (unreleased)
 * Move the search for portals and the database connection to chamilo_portals.lib.php
 * Compare dates in a way that lets MariaDB and MySQL use indexes
 * Document the index to add for a faster chart of document downloads
+* Add a way to exclude a portal from some charts only, in exclusions.conf
 * Use the database port of configuration.php, if any
 * Fix one portal with a failing query stopping the whole script on PHP 8
 
