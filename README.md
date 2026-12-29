@@ -204,21 +204,16 @@ Only MySQL and MariaDB databases are supported: portals using PostgreSQL or SQLi
 
 ## Big portals ##
 
-Chamilo's track_e_downloads table has no index on its dates, so the chart of
-document downloads reads the whole table at each run: about 0.25 seconds for 1.8
-million downloads in our tests, but 45 seconds for 22 million on a busy portal.
-If yours is that big, you can add the index to the database of the portal, once,
-as a user who may change its tables:
+Some of Chamilo's biggest tables have no index on their dates, such as
+track_e_downloads. The charts of document downloads and of exam users only read
+the last 10,000 rows of their table, so they are fast on portals of any size, but
+they cannot count more than that in 5 minutes. If your portal is that busy, set
+another number at the top of /etc/cron.d/chamilo-munin:
 
-```sql
-CREATE INDEX idx_ted_down_date ON track_e_downloads (down_date);
-```
+    chamilo_last_rows=50000
 
-With it, the same query takes less than a millisecond. The scripts work the same
-without it, and never create it themselves.
-
-If you cannot or do not want to add the index, you can exclude the portal from
-this chart only: see "Exclusions" above.
+If a chart is still too slow for a portal, you can exclude the portal from this
+chart only: see "Exclusions" above.
 
 ## AI-assisted contributions ##
 

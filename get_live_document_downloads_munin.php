@@ -52,7 +52,7 @@ require_once __DIR__.'/chamilo_portals.lib.php';
 $bd = '/var/www';
 $sub = '/www';
 $last_connect_minutes = 5;
-$query = "SELECT count(down_id) FROM track_e_downloads WHERE down_date >= :since";
+$query = "SELECT count(*) FROM (SELECT down_date FROM track_e_downloads ORDER BY down_id DESC LIMIT ".get_last_rows().") last_rows WHERE down_date >= :since";
 $connections = [];
 foreach (get_portals($bd, $sub) as $portal) {
     $connections[$portal['name']] = count_in_portal($portal, $query, $last_connect_minutes);

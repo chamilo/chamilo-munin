@@ -59,7 +59,7 @@ foreach (get_portals($bd, $sub) as $portal) {
     if ($portal['version'] !== null && version_compare($portal['version'], '1.10.0', '<')) {
         $table = 'track_e_exercices';
     }
-    $query = "SELECT count(distinct(exe_user_id)) FROM $table WHERE exe_date >= :since";
+    $query = "SELECT count(distinct(exe_user_id)) FROM (SELECT exe_user_id, exe_date FROM $table ORDER BY exe_id DESC LIMIT ".get_last_rows().") last_rows WHERE exe_date >= :since";
     $connections[$portal['name']] = count_in_portal($portal, $query, $last_connect_minutes);
 }
 $output = '';

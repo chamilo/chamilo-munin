@@ -121,6 +121,8 @@ Things to know before changing them:
 - **Output is mail.** Cron mails whatever the scripts print or log, every 5 minutes: only report real problems.
 - **Dates in Chamilo's database are in UTC.** Use `:since` with `count_in_portal()`: it compares the column with a
   constant, so that MySQL can use an index.
+- **Big tables may have no index on their dates.** Read only the last `get_last_rows()` rows, by primary key, as
+  in `get_live_document_downloads_munin.php`.
 
 ### Differences between Chamilo versions
 
