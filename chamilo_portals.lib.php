@@ -72,14 +72,20 @@ function get_portals($bd, $sub)
 /**
  * Run a "SELECT count(...)" query on a portal.
  *
+ * With the "config" argument, the scripts only write titles and labels, which do
+ * not need the counts: return 0 without running the query.
+ *
  * @param array  $portal  One of the items given by get_portals()
  * @param string $query   Can use :since, for the (UTC) date $minutes minutes ago
  * @param int    $minutes Only for queries using :since
  *
- * @return int The count, or 0 if the query failed
+ * @return int The count, or 0 if the query failed or was not needed
  */
 function count_in_portal($portal, $query, $minutes = null)
 {
+    if (isset($_SERVER['argv'][1]) && $_SERVER['argv'][1] == 'config') {
+        return 0;
+    }
     try {
         $params = [];
         if ($minutes !== null) {
