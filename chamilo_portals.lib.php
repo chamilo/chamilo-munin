@@ -77,7 +77,7 @@ function count_in_portal($portal, $query, $minutes = null)
     try {
         $params = [];
         if ($minutes !== null) {
-            // Compute the date first, so MySQL compares columns with a constant
+            // Compute the date first, so MariaDB compares columns with a constant
             // and can use an index. Chamilo stores dates in UTC.
             $res = $portal['dbh']->query('SELECT UTC_TIMESTAMP() - INTERVAL '.intval($minutes).' MINUTE');
             $params['since'] = $res->fetchColumn();

@@ -188,6 +188,20 @@ The Virtual Chamilo plugin is not supported by this module. As such, if a portal
 Only MySQL and MariaDB databases are supported: portals using PostgreSQL or SQLite do not appear on the charts (see
 [issue #11](https://github.com/chamilo/chamilo-munin/issues/11)).
 
+## Big portals ##
+
+Chamilo's track_e_downloads table has no index on its dates, so the chart of
+document downloads reads the whole table at each run: about 0.25 seconds for 1.8
+million downloads in our tests. If yours is much bigger, you can add the index
+to the database of the portal, once, as a user who may change its tables:
+
+```sql
+CREATE INDEX idx_ted_down_date ON track_e_downloads (down_date);
+```
+
+With it, the same query takes less than a millisecond. The scripts work the same
+without it, and never create it themselves.
+
 ## AI-assisted contributions ##
 
 As in Chamilo LMS, contributions assisted by AI are welcome. AGENTS.md has instructions for coding agents.
