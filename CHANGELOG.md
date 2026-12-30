@@ -8,6 +8,7 @@ Chamilo Munin 3.0 (unreleased)
 * Add a way to exclude a portal from some charts only, in exclusions.conf
 * Use the database port of configuration.php, if any
 * Fix one portal with a failing query stopping the whole script on PHP 8
+* Fix portals with a failing query showing 0: they, and the totals that include them, are now unknown (a gap in the chart)
 * Fix charts showing the same values until munin-node restarts, when systemd gives it a private /tmp
 
 Backwards incompatible changes

@@ -90,11 +90,7 @@ if (!empty($argv[1]) && $argv[1] == 'config') {
     exit;
 }
 if (is_array($connections) && count($connections) > 0) {
-    $total = 0;
-    foreach ($connections as $portal => $num) {
-        $total += $num;
-    }
-    $connections['Total'] = $total;
+    $connections['Total'] = get_total($connections);
     foreach ($connections as $portal => $num) {
         $output .= "portal$portal.value $num\n";
     }

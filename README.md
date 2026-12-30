@@ -175,6 +175,14 @@ a munin-run command and get results:
 If you got this, then it is likely all your scripts will start drawing charts 
 in the next 5-10 minutes. Well done!
 
+## Gaps in the charts ##
+
+When the query of a chart fails on a portal, its value is "U" (unknown for Munin)
+instead of a number, and the chart shows a gap. The total of this chart is then
+unknown too, as it would be too low without this portal. The error is in the
+output of the cron job. If you cannot fix the portal, exclude it from this chart
+to get the total back: see "Exclusions" below.
+
 ## Exclusions ##
 
 By default, this plugin assumes all Chamilo portals are in 
