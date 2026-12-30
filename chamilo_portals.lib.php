@@ -79,7 +79,7 @@ function get_portals($bd, $sub)
  * @param string $query   Can use :since, for the (UTC) date $minutes minutes ago
  * @param int    $minutes Only for queries using :since
  *
- * @return int The count, or 0 if the query failed or was not needed
+ * @return int|string The count, 0 if it was not needed, or 'U' (Munin's "unknown") if the query failed
  */
 function count_in_portal($portal, $query, $minutes = null)
 {
@@ -101,8 +101,20 @@ function count_in_portal($portal, $query, $minutes = null)
     } catch (PDOException $e) {
         error_log('Query failed on '.$portal['name'].': '.$e->getMessage());
 
-        return 0;
+        return 'U';
     }
+}
+
+/**
+ * Add up the counts of all portals.
+ *
+ * @param array $connections The results of count_in_portal(), by portal
+ *
+ * @return int|string The total, or 'U' (Munin's "unknown") if any count is unknown
+ */
+function get_total($connections)
+{
+    return in_array('U', $connections, true) ? 'U' : array_sum($connections);
 }
 
 /**
