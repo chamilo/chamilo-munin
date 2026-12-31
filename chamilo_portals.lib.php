@@ -17,14 +17,25 @@ const OUTPUT_DIR = '/var/lib/munin-node/plugin-state/munin';
  * Find the Chamilo portals in $bd/[something]$sub and connect to their databases.
  * Portals that are excluded, not installed or not reachable are skipped.
  *
- * @param string $bd  Base directory, e.g. /var/www
- * @param string $sub Path of Chamilo inside each subdirectory, e.g. /www
+ * @param string $bd  Default base directory, e.g. /var/www
+ * @param string $sub Default path of Chamilo inside each subdirectory, e.g. /www
  *
  * @return Generator Arrays with keys 'name' (as used in Munin fields),
  *                   'version' (null if unknown, for Chamilo 2 and later) and 'dbh' (PDO)
  */
 function get_portals($bd, $sub)
 {
+    $baseDir = getenv('chamilo_base_dir');
+    if ($baseDir !== false && $baseDir !== '') {
+        $bd = $baseDir;
+    }
+    // An empty value means Chamilo is directly in the portal's directory.
+    $subDir = getenv('chamilo_sub_dir');
+    if ($subDir !== false) {
+        $subDir = trim($subDir, '/');
+        $sub = $subDir === '' ? '' : '/'.$subDir;
+    }
+
     $exclusions = get_exclusions();
     foreach (scandir($bd) as $dir) {
         //skip system directories

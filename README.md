@@ -32,13 +32,28 @@ To run the following scripts, you will need:
 * a working munin-node installation
 * the PHP CLI (Command Line Interface) interpreter installed (check that just by launching "php -m" from the command line - if it gives you a list of modules, you're good to go)
 * support for PHP's PDO extension
-* Chamilo 1.9.x, 1.10.x, 1.11.x, 2.x or 3.x folders, using a MySQL or MariaDB database, located in /var/www/[something]/www/. If this isn't the structure of your directories, you'll have to change the first variables in all &#95;munin.php files) 
+* Chamilo 1.9.x, 1.10.x, 1.11.x, 2.x or 3.x folders, using a MySQL or MariaDB database
 * to be logged in as administrator (root) or issue all commands with the "sudo" prefix. This is because most of the commands below are actually administration commands, so most of them require administrator privileges
 
-If your configuration does not put the Chamilo folders in
- /var/www/[something]/www/, at this stage, you will have to hack the 
- "&#95;munin.php" scripts below to make sure the $bd and $sub variables 
- (around line 50) are configured correctly.
+## Portal directories ##
+
+By default, the scripts look for Chamilo in `/var/www/[domain]/www`. To use
+`/srv/sites/[domain]/public` instead, put these environment variables at the
+top of `/etc/cron.d/chamilo-munin`, before the jobs in the Cron section:
+
+    chamilo_base_dir=/srv/sites
+    chamilo_sub_dir=/public
+
+You can set either variable on its own. If Chamilo is directly in
+`/srv/sites/[domain]`, keep the first line and replace the second with:
+
+    chamilo_sub_dir=""
+
+An unset subdirectory keeps the script's default (`/www`). An empty base
+directory also keeps the script's default (`/var/www`).
+
+Cron runs the scripts that find the portals. In this setup, settings in
+Munin's `plugin-conf.d` apply only to the proxies that read the results.
 
 For Chamilo 2.x and 3.x, the scripts read the database settings from the .env
 file at the root of Chamilo (and .env.local, if any), so the user who runs them
@@ -104,11 +119,17 @@ empty during that time.
 
 While you are configuring the rest, below, these scripts are likely to already 
 be run once, but if you want to make sure they can, just execute the scripts
-in PHP from the command line, as the "munin" user:
+in PHP from the command line, as the "munin" user. For the default directories:
 
     $ cd /usr/local/share/chamilo-munin/
     $ sudo -u munin php get_registered_users_munin.php config
     $ sudo -u munin php get_registered_users_munin.php
+
+For custom [portal directories](#portal-directories), pass the same settings
+as in the cron file to both commands. For example, for `/srv/sites/[domain]`:
+
+    $ sudo -u munin env chamilo_base_dir=/srv/sites chamilo_sub_dir="" php get_registered_users_munin.php config
+    $ sudo -u munin env chamilo_base_dir=/srv/sites chamilo_sub_dir="" php get_registered_users_munin.php
 
 This should create the corresponding files in this directory, so issuing the
 following:
