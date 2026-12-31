@@ -1,6 +1,7 @@
 Chamilo Munin 3.0 (unreleased)
 ============================
 * Add support for Chamilo 2.x and 3.x, which are configured in a .env file
+* Add a chart of distinct courses entered on each portal in the last 5 minutes
 * Move the search for portals and the database connection to chamilo_portals.lib.php
 * Compare dates in a way that lets MariaDB and MySQL use indexes
 * Make the charts of document downloads and exam users much faster on big portals, by reading only the last 10,000 rows (chamilo_last_rows)

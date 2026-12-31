@@ -93,6 +93,8 @@ valuable data to Munin, and we want to do that a little bit before the rounded
     3,8,13,18,23,28,33,38,43,48,53,58 * * * *	munin /usr/local/share/chamilo-munin/get_live_answers_munin.php
     3,8,13,18,23,28,33,38,43,48,53,58 * * * *	munin /usr/local/share/chamilo-munin/get_live_exam_users_munin.php config
     3,8,13,18,23,28,33,38,43,48,53,58 * * * *	munin /usr/local/share/chamilo-munin/get_live_exam_users_munin.php
+    3,8,13,18,23,28,33,38,43,48,53,58 * * * *	munin /usr/local/share/chamilo-munin/get_live_courses_munin.php config
+    3,8,13,18,23,28,33,38,43,48,53,58 * * * *	munin /usr/local/share/chamilo-munin/get_live_courses_munin.php
 
 Each time, we also call the "config" part of the plugin. Although this is not 
 something that changes very often, it just writes an "almost-static" 1-10KB file
@@ -136,6 +138,7 @@ that info based on the cron process).
     $ ln -s /usr/local/share/chamilo-munin/get_connected_users_5_munin_proxy.php chamilo-connected-users-5
     $ ln -s /usr/local/share/chamilo-munin/get_live_answers_munin_proxy.php chamilo-live-answers
     $ ln -s /usr/local/share/chamilo-munin/get_live_exam_users_munin_proxy.php chamilo-live-exam-users
+    $ ln -s /usr/local/share/chamilo-munin/get_live_courses_munin_proxy.php chamilo-live-courses
     $ ln -s /usr/local/share/chamilo-munin/get_registered_courses_munin_proxy.php chamilo-registered-courses
     $ ln -s /usr/local/share/chamilo-munin/get_registered_users_munin_proxy.php chamilo-registered-users
     $ ln -s /usr/local/share/chamilo-munin/get_registered_sessions_munin_proxy.php chamilo-registered-sessions
@@ -202,6 +205,13 @@ The Virtual Chamilo plugin is not supported by this module. As such, if a portal
 Only MySQL and MariaDB databases are supported: portals using PostgreSQL or SQLite do not appear on the charts (see
 [issue #11](https://github.com/chamilo/chamilo-munin/issues/11)).
 
+## Live courses ##
+
+The chamilo-live-courses chart counts the distinct courses entered on each
+portal in the last 5 minutes, using login_course_date in track_e_course_access.
+If several users enter the same course, even in different sessions, it counts
+once on that portal. The total is the sum of the portal counts.
+
 ## Big portals ##
 
 Some of Chamilo's biggest tables have no index on their dates, such as
@@ -211,6 +221,10 @@ they cannot count more than that in 5 minutes. If your portal is that busy, set
 another number at the top of /etc/cron.d/chamilo-munin:
 
     chamilo_last_rows=50000
+
+On Chamilo 1.9 the live courses chart uses the same limit because the date
+has no index. On Chamilo 1.10 and later it checks all entries in the 5-minute
+window using the indexed date.
 
 If a chart is still too slow for a portal, you can exclude the portal from this
 chart only: see "Exclusions" above.
